@@ -69,20 +69,3 @@ outputs, cached representations, or model weights.
 | [`configs/`](configs/) | Model configurations and small test settings |
 | [`tests/`](tests/) | Regression tests for data, metrics, and resume logic |
 | [`results/`](results/) | Tracked figures and selected result artifacts |
-| [`docs/`](docs/) | Results, design notes, and interpretation |
-
-Start with the [v2 results](docs/RESULTS_v2.md) and
-[preregistration](PREREGISTRATION_v2.md) for the distinction between the
-original metric and repaired per-probe reliability. The reported primary result
-was negative: alignment did not predict repaired reliability on the benchmark.
-
-## Provenance
-
-This handoff is based on
-[`886b558`](https://github.com/Antigro09/probeReliabilityScript/commit/886b5583969f70f5588aae60ab48c454fe3f281a)
-of the original repository. The handoff changes the documentation, not the
-experiment code or data, and does not replace the original repository or its attribution.
-
-This source snapshot has no local Git metadata. For a benchmark manifest with
-an independently resolvable commit, run from a checkout of the linked source
-commit; otherwise the runner may record the commit as unknown.
