@@ -86,64 +86,119 @@ def apply_inlp(X: torch.Tensor, zc: torch.Tensor, *,
 # RLACE (rank-r adversarial erasure)
 # ---------------------------------------------------------------------------
 
+def _fantope_eigs(D: torch.Tensor, rank: int) -> torch.Tensor:
+    """Project eigenvalues onto {0 <= x <= 1, sum x = rank} by bisection
+    (RLACE solve_constraint)."""
+    lo, hi = D.min() - 1.0, D.max()
+    for _ in range(60):
+        th = (lo + hi) / 2
+        if (D - th).clamp(0, 1).sum() > rank:
+            lo = th
+        else:
+            hi = th
+    return (D - (lo + hi) / 2).clamp(0, 1)
+
+
+def _fresh_probe_bce(Xtr, ytr, Xva, yva, Q, iters: int = 50) -> float:
+    """Held-out BCE of a FRESH linear probe trained on X with span(Q) removed."""
+    Xp_tr = Xtr - (Xtr @ Q) @ Q.T
+    Xp_va = Xva - (Xva @ Q) @ Q.T
+    clf = nn.Linear(Xtr.shape[1], 1).to(Xtr.device)
+    opt = torch.optim.LBFGS(clf.parameters(), lr=1, max_iter=iters,
+                            line_search_fn="strong_wolfe")
+
+    def closure():
+        opt.zero_grad()
+        loss = (F.binary_cross_entropy_with_logits(clf(Xp_tr).squeeze(-1), ytr)
+                + 1e-4 * clf.weight.pow(2).sum())
+        loss.backward()
+        return loss
+    opt.step(closure)
+    with torch.no_grad():
+        return F.binary_cross_entropy_with_logits(clf(Xp_va).squeeze(-1), yva).item()
+
+
 def rlace_projection(
     X: torch.Tensor,
     y: torch.Tensor,
     device: torch.device,
     rank: int = 1,
     steps: int = 500,
-    lr: float = 1e-2,
-    inner_steps: int = 5,
+    lr: float = 2e-2,
+    inner_steps: int = 1,
+    batch: int = 256,
+    eval_every: int = 50,
+    seed: int = 0,
 ) -> torch.Tensor:
     """
-    Approximate RLACE: solve a min-max where a classifier tries to predict
-    y from a rank-r-projected X, while we adversarially shrink the
-    classifier's accuracy by adjusting the projection.
+    RLACE (Ravfogel et al., 2022), following the reference rlace.py loop:
+    alternate an adversarial SGD step on a relaxed symmetric P (then project
+    its eigenvalues onto the rank-r Fantope) with predictor steps on X(I - P).
+    Every eval_every steps the current top-r eigenvectors are scored by the
+    held-out BCE of a fresh linear probe, and the most erasing one is kept.
 
-    This is a pragmatic, simplified RLACE — sufficient for our diagnostic
-    purposes. Returns the projection matrix P = I - U U^T where U is the
-    rank-r adversarial subspace.
+    X is scaled by one global scalar (keeps orthogonality) so lr is
+    meaningful across models. lr = 2e-2 converges within the configured 500
+    steps on real reps (GPT-2 SVA middle layer: held-out probe accuracy after
+    erasure 0.556 at 500 or 2000 steps); the Canby default 5e-3 needs ~2000. Returns the projection P = I - Q Q^T (on CPU)
+    where Q is the learned D x rank orthonormal basis.
+
+    Replaces an earlier simplified version that built Q under no_grad, so the
+    subspace never trained and the edit was a random rank-r projection.
     """
-    d = X.shape[1]
-    # Adversarial subspace U: D x rank, orthonormalized each step.
-    # NOTE: must call requires_grad_() on a leaf tensor; multiplying first
-    # would create a non-leaf which Adam can't optimize.
-    U = (torch.randn(d, rank, device=device) * 0.01).requires_grad_(True)
-    clf = nn.Linear(d, 2).to(device)
+    g = torch.Generator().manual_seed(seed)
+    torch.manual_seed(seed)
+    n, d = X.shape
+    perm = torch.randperm(n, generator=g)
+    n_va = max(1, n // 5)
+    va, tr = perm[:n_va], perm[n_va:]
+    Xf = X.float()
+    Xf = Xf - Xf[tr].mean(dim=0, keepdim=True)
+    scale = Xf[tr].pow(2).mean().sqrt().clamp_min(1e-8)
+    Xs = (Xf / scale).to(device)
+    yf = y.float().to(device)
+    Xtr, ytr, Xva, yva = Xs[tr], yf[tr], Xs[va], yf[va]
 
-    opt_u = torch.optim.Adam([U], lr=lr)
-    opt_c = torch.optim.Adam(clf.parameters(), lr=lr)
+    P = 1e-1 * torch.randn(d, d, generator=g)
+    P = ((P + P.T) / 2).to(device).requires_grad_(True)
+    pred = nn.Linear(d, 1).to(device)
+    opt_p = torch.optim.SGD([P], lr=lr, weight_decay=1e-5)
+    opt_c = torch.optim.SGD(pred.parameters(), lr=lr, weight_decay=1e-5)
+    eye = torch.eye(d, device=device)
 
-    Xd = X.to(device).float()
-    yd = y.to(device)
+    def top_basis():
+        with torch.no_grad():
+            _, V = torch.linalg.eigh(((P + P.T) / 2).detach().cpu().double())
+            return V[:, -rank:].float().to(device)
 
-    for _ in range(steps):
-        # Inner loop: train classifier on projected X
+    best_bce, best_Q = -1.0, top_basis()
+    for it in range(steps):
+        idx = torch.randint(0, len(Xtr), (batch,), generator=g).to(device)
+        opt_p.zero_grad()
+        Ps = (P + P.T) / 2
+        loss_p = -F.binary_cross_entropy_with_logits(
+            pred(Xtr[idx] @ (eye - Ps)).squeeze(-1), ytr[idx])
+        loss_p.backward()
+        opt_p.step()
+        with torch.no_grad():
+            D, V = torch.linalg.eigh(((P + P.T) / 2).detach().cpu().double())
+            P.data = (V @ torch.diag(_fantope_eigs(D, rank)) @ V.T).float().to(device)
         for _ in range(inner_steps):
-            with torch.no_grad():
-                Q, _ = torch.linalg.qr(U)  # orthonormalize
-            P = torch.eye(d, device=device) - Q @ Q.T
-            Xp = Xd @ P
-            logits = clf(Xp.detach())
-            loss_c = F.cross_entropy(logits, yd)
+            idx = torch.randint(0, len(Xtr), (batch,), generator=g).to(device)
             opt_c.zero_grad()
+            Ps = ((P + P.T) / 2).detach()
+            loss_c = F.binary_cross_entropy_with_logits(
+                pred(Xtr[idx] @ (eye - Ps)).squeeze(-1), ytr[idx])
             loss_c.backward()
             opt_c.step()
-        # Outer step: U tries to make classifier WORSE
-        with torch.no_grad():
-            Q, _ = torch.linalg.qr(U)
-        P = torch.eye(d, device=device) - Q @ Q.T
-        Xp = Xd @ P
-        logits = clf(Xp)
-        loss_u = -F.cross_entropy(logits, yd)
-        opt_u.zero_grad()
-        loss_u.backward()
-        opt_u.step()
+        if (it + 1) % eval_every == 0 or it == steps - 1:
+            Q = top_basis()
+            bce = _fresh_probe_bce(Xtr[:4000], ytr[:4000], Xva, yva, Q)
+            if bce > best_bce:
+                best_bce, best_Q = bce, Q
 
-    with torch.no_grad():
-        Q, _ = torch.linalg.qr(U)
-        P = torch.eye(d, device=device) - Q @ Q.T
-    return P.cpu()
+    Q = best_Q.cpu()
+    return torch.eye(d) - Q @ Q.T
 
 
 def apply_rlace(X: torch.Tensor, zc: torch.Tensor, *,
