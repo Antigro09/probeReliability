@@ -1,0 +1,22 @@
+Columns: pairs, separated at 0, .001, .01, .05, largest gap
+Retained (99120, 98771, 95859, 72898, 34328, 0.4964477726574501) same architecture (31920, 31573, 29542, 14780, 614, 0.24724142345110056)
+Cross architecture >.05: 33714
+XOR 540 agreement counts Counter({0.5: 180, 0.9: 180, 0.98: 180}) groups 30 (4590, 4587, 4089, 2811, 2361, 1.0) same architecture (1350, 1347, 891, 248, 94, 0.21476205181767227)
+XOR 180 agreement counts Counter({0.5: 117, 0.9: 63}) groups 20 (801, 801, 484, 0, 0, 0.008528961274031799) same architecture (441, 441, 156, 0, 0, 0.0032924332915752474)
+Upper third at least .98 168
+Upper third exact 1 1
+High alignment, low score Counter({'linear': 112})
+Phase 1 cells 90 altered maxima after removing RLACE 0
+Per-fit wall time (hours) 6.525730638040437
+Parameter counts [1538, 3074, 4610, 6146, 197378, 393986, 590594, 787202]
+Seed-matched MLPs with identical summaries 1800
+Tied cells with linear first by alignment 69
+Phase 2 cells 56 altered maxima after removing RLACE 0
+Per-fit wall time (hours) 11.043145542608366
+Parameter counts [1538, 3074, 4610, 6146, 197378, 393986, 590594, 787202]
+Seed-matched MLPs with identical summaries 0
+GPT-2 SVA block 6 ('accuracy', 'A', 'R_v1_max', 'R_cand') {'linear': (0.7094155844155844, 0.008184039092157036, 0.9856467367731547, 0.4201856447759045), 'mlp': (0.7987012987012987, 0.012906328733515694, 0.9856467367731547, 0.40393058368807233), 'mka': (0.788961038961039, 0.002843215872417204, 0.9856467367731547, 0.3925416156448312)}
+gender cells 4 Spearman -0.5104895104895105 hits 0
+sst2 cells 30 Spearman -0.12122484257315717 hits 10
+sva cells 22 Spearman 0.07788331071913164 hits 11
+Total hits 21

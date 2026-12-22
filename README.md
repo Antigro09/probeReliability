@@ -60,6 +60,14 @@ repaired benchmark. Raw v2 benchmark records are not tracked in Git. The copy
 includes the scripts and tracked artifacts, not the researchers' untracked
 outputs, cached representations, or model weights.
 
+## EACL reproducibility supplement
+
+The [EACL reproducibility folder](reproducibility/eacl2027/) includes the analysis
+scripts and archived scores used to reproduce Table 1, the pair counts, figures,
+and bootstrap analyses. Follow its README to rerun the checks on a CPU. These
+archived scores are separate from fresh transformer runs and do not include
+the original hidden states or per-example predictions.
+
 ## Repository map
 
 | Path | What it contains |

@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "runs": [
+    {
+      "timestamp_utc": "2026-07-07T08:15:21+00:00",
+      "git_commit": "anon-revision-A",
+      "config_file": "configs/gpt2.yaml",
+      "config": {
+        "model": {
+          "name": "openai-community/gpt2",
+          "trust_remote_code": false,
+          "dtype": "bfloat16"
+        },
+        "extraction": {
+          "batch_size": 64,
+          "max_length": 256,
+          "num_layers_to_probe": 5
+        },
+        "data": {
+          "paths": [
+            "data/numpred.train",
+            "data/numpred.val",
+            "data/numpred.test"
+          ],
+          "max_examples": 30000,
+          "val_frac": 0.4,
+          "inter_frac": 0.4,
+          "seed": 42
+        },
+        "probes": {
+          "hidden_dim": 256,
+          "epochs": 50,
+          "lr": 0.001,
+          "weight_decay": 0.01,
+          "batch_size": 256
+        },
+        "mka": {
+          "knn_k": 10,
+          "lambda_reg": 0.5
+        },
+        "hessian": {
+          "top_n": 20,
+          "bottom_n": 20,
+          "max_iter": 100,
+          "tol": 0.001
+        },
+        "interventions": {
+          "inlp": {
+            "num_iters": 10
+          },
+          "rlace": {
+            "rank": 1,
+            "steps": 500
+          },
+          "alterrep": {
+            "alpha": 1.0
+          },
+          "fgsm": {
+            "epsilon": 0.5
+          },
+          "pgd": {
+            "epsilon": 0.5,
+            "steps": 10,
+            "alpha": 0.1
+          }
+        },
+        "output": {
+          "results_dir": "results/gpt2",
+          "cache_dir": "cache/gpt2",
+          "seed": 42
+        }
+      },
+      "task": "sst2",
+      "k": 20,
+      "evaluators": 5,
+      "layers": [
+        1,
+        4,
+        6,
+        9,
+        12
+      ],
+      "floor": 0.55,
+      "split_fracs": {
+        "candidate": 0.4,
+        "evaluator": 0.2,
+        "intervention": 0.3,
+        "test": 0.1
+      },
+      "gate": {
+        "passed": true,
+        "n_train": 5262,
+        "n_eval": 5262,
+        "layer": 6,
+        "checks": [
+          {
+            "feature": "zc",
+            "accuracy": 0.7651083238312428,
+            "floor": 0.6,
+            "passed_floor": true,
+            "shuffled_accuracies": [
+              0.5066514633219308,
+              0.5049410870391486,
+              0.4889775750665146
+            ],
+            "chance": 0.5,
+            "margin": 0.05,
+            "passed_shuffle": true,
+            "passed": true
+          },
+          {
+            "feature": "ze",
+            "accuracy": 0.9460281261877613,
+            "floor": 0.55,
+            "passed_floor": true,
+            "shuffled_accuracies": [
+              0.5,
+              0.500190041809198,
+              0.5009502090459901
+            ],
+            "chance": 0.5,
+            "margin": 0.05,
+            "passed_shuffle": true,
+            "passed": true
+          }
+        ]
+      },
+      "data_paths": [
+        "data/sst2.tsv"
+      ],
+      "data_hash_all": "f9fc92ed0f6aa00d",
+      "n_examples": 29929,
+      "resumed_completed_cells": 0,
+      "repaired": true,
+      "rank": 1,
+      "tvd": true
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "runs": [
+    {
+      "model": "pythia",
+      "task": "sva",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T06:22:54+00:00",
+      "ended_utc": "2026-07-07T06:44:36+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "pythia",
+      "task": "gender",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T06:44:36+00:00",
+      "ended_utc": "2026-07-07T06:50:29+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "pythia",
+      "task": "sst2",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T06:50:29+00:00",
+      "ended_utc": "2026-07-07T07:56:36+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "gpt2",
+      "task": "sva",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T07:56:36+00:00",
+      "ended_utc": "2026-07-07T08:09:48+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "gpt2",
+      "task": "gender",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T08:09:48+00:00",
+      "ended_utc": "2026-07-07T08:14:51+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "gpt2",
+      "task": "sst2",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T08:14:51+00:00",
+      "ended_utc": "2026-07-07T09:18:59+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "bert",
+      "task": "sva",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T09:18:59+00:00",
+      "ended_utc": "2026-07-07T09:31:51+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "bert",
+      "task": "gender",
+      "returncode": 2,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T09:31:51+00:00",
+      "ended_utc": "2026-07-07T09:31:59+00:00",
+      "status": "gate_failed"
+    },
+    {
+      "model": "bert",
+      "task": "sst2",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T09:31:59+00:00",
+      "ended_utc": "2026-07-07T10:35:37+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "qwen",
+      "task": "sva",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T10:35:37+00:00",
+      "ended_utc": "2026-07-07T10:55:25+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "qwen",
+      "task": "gender",
+      "returncode": 2,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T10:55:25+00:00",
+      "ended_utc": "2026-07-07T10:55:35+00:00",
+      "status": "gate_failed"
+    },
+    {
+      "model": "qwen",
+      "task": "sst2",
+      "returncode": 0,
+      "gated": false,
+      "smoke": false,
+      "started_utc": "2026-07-07T10:55:35+00:00",
+      "ended_utc": "2026-07-07T12:49:38+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "gemma",
+      "task": "sva",
+      "returncode": 2,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T12:49:38+00:00",
+      "ended_utc": "2026-07-07T12:50:17+00:00",
+      "status": "gate_failed"
+    },
+    {
+      "model": "gemma",
+      "task": "gender",
+      "returncode": 2,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T12:50:17+00:00",
+      "ended_utc": "2026-07-07T12:50:28+00:00",
+      "status": "gate_failed"
+    },
+    {
+      "model": "gemma",
+      "task": "sst2",
+      "returncode": 2,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T12:50:28+00:00",
+      "ended_utc": "2026-07-07T12:52:51+00:00",
+      "status": "gate_failed"
+    },
+    {
+      "model": "llama",
+      "task": "sva",
+      "returncode": 0,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T12:52:51+00:00",
+      "ended_utc": "2026-07-07T13:20:33+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "llama",
+      "task": "gender",
+      "returncode": 0,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T13:20:33+00:00",
+      "ended_utc": "2026-07-07T13:20:43+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "llama",
+      "task": "sst2",
+      "returncode": 0,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T13:20:43+00:00",
+      "ended_utc": "2026-07-07T15:36:00+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "gemma",
+      "task": "sva",
+      "returncode": 0,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T22:34:40+00:00",
+      "ended_utc": "2026-07-07T22:54:36+00:00",
+      "status": "ok"
+    },
+    {
+      "model": "gemma",
+      "task": "gender",
+      "returncode": 2,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T22:54:36+00:00",
+      "ended_utc": "2026-07-07T22:54:48+00:00",
+      "status": "gate_failed"
+    },
+    {
+      "model": "gemma",
+      "task": "sst2",
+      "returncode": 0,
+      "gated": true,
+      "smoke": false,
+      "started_utc": "2026-07-07T22:54:48+00:00",
+      "ended_utc": "2026-07-08T00:55:36+00:00",
+      "status": "ok"
+    }
+  ]
+}

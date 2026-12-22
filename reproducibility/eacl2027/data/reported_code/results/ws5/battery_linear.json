@@ -1,0 +1,44 @@
+{
+  "thresholds": {
+    "ICC_MIN": 0.7,
+    "SAT_MAX": 0.2,
+    "RANGE_MIN": 0.3,
+    "SHUF_MAX": 0.1,
+    "RAND_MARGIN_MIN": 0.3,
+    "SHORT_MAX": 0.1
+  },
+  "i_reliability": {
+    "icc": 0.9930581263937481,
+    "pass": true,
+    "var_between": 0.0036001733496343804,
+    "mean_se2": 2.516665207153157e-05
+  },
+  "ii_saturation": {
+    "sat_frac": 0.0,
+    "range": 0.2022666266225931,
+    "pass": false
+  },
+  "iii_shuffled": {
+    "p95": 0.004268130343687958,
+    "pass": true,
+    "n": 1800
+  },
+  "iv_random": {
+    "p95_random": 0.00727966222239403,
+    "good_p90": 0.9177091835593142,
+    "margin": 0.9104295213369201,
+    "pass": true
+  },
+  "v_dissociation": {
+    "A_high_threshold": 0.023842482102190844,
+    "quadrants": {
+      "hiA_hiR": 720,
+      "hiA_loR": 0,
+      "loA_hiR": 2160,
+      "loA_loR": 0
+    },
+    "pass": false,
+    "note": "PASS requires a populated high-A / low-R_rep cell"
+  },
+  "all_pass": false
+}

@@ -1,0 +1,20 @@
+{
+  "tau": {
+    "R_v1_max": 0.04212860624684914,
+    "R_v1_mean": 0.3798418559621145,
+    "R_excl": -0.038176234072571855,
+    "R_cand": 0.798588629971037
+  },
+  "delta_tau_R_cand_minus_v1max": 0.7564600237241879,
+  "delta_tau_ci95": [
+    0.6638703112106122,
+    0.8480064144074221
+  ],
+  "P1_tau_rep_ge_min": true,
+  "P2_delta_ci_lower_gt_0": true,
+  "thresholds": {
+    "TAU_MIN": 0.5,
+    "DELTA_MIN": 0.15
+  },
+  "n": 2880
+}

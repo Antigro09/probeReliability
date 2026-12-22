@@ -1,0 +1,55 @@
+{
+  "schema_version_required": 2,
+  "thresholds": {
+    "P1_rho": 0.5,
+    "P1_p": 0.01,
+    "P2_hit_rate": 0.5,
+    "distinct_r_min": 0.5,
+    "bootstrap_B": 2000,
+    "permutation_n": 10000
+  },
+  "distinct_r_gate": {
+    "histogram": {
+      "18": 1,
+      "41": 1,
+      "44": 1,
+      "49": 1,
+      "59": 1,
+      "60": 51
+    },
+    "n_cells": 56,
+    "frac_degenerate": 0.0,
+    "threshold": 0.5,
+    "passed": true
+  },
+  "P1": {
+    "rho": -0.04179974792595706,
+    "p": 0.5965403459654035,
+    "p_asymptotic": 0.5905930302716612,
+    "n": 168,
+    "n_null": 0,
+    "cluster_bootstrap": {
+      "rho": -0.04179974792595706,
+      "ci_low": -0.23037463053208496,
+      "ci_high": 0.14342002313816218,
+      "B": 2000,
+      "n_clusters": 56
+    },
+    "threshold_rho": 0.5,
+    "threshold_p": 0.01,
+    "met": false
+  },
+  "P2": {
+    "hit_rate": 0.375,
+    "hits": 21.0,
+    "total": 56,
+    "tie_fraction": 0.0,
+    "n_skipped": 0,
+    "threshold": 0.5,
+    "met": false
+  },
+  "outcome": "NEGATIVE",
+  "n_probes_total": 3360,
+  "n_cells": 168,
+  "n_null_cells": 0
+}

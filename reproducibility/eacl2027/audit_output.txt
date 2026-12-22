@@ -1,0 +1,21 @@
+Printed scores (54, 54, 1.0) (56, 56, 1.0)
+original [(0, 159300, 0.0), (0, 159300, 0.0), (0, 159300, 0.0), (0, 159300, 0.0)] within rank share 0.0
+candidate [(98771, 99120, 0.99648), (95859, 99120, 0.9671), (72898, 99120, 0.73545), (34328, 99120, 0.34633)] within rank share 0.2106966636431803
+fixed-max [(0, 99120, 0.0), (0, 99120, 0.0), (0, 99120, 0.0), (0, 99120, 0.0)] within rank share 0.0
+fixed-mean [(0, 99120, 0.0), (0, 99120, 0.0), (0, 99120, 0.0), (0, 99120, 0.0)] within rank share 0.0
+filtered False n 90 ceil max, mean, no Alt 44 0 21 alt strict 60 first alt 71 ties 23 avg drop 0.1356421600585619
+filtered True n 50 ceil max, mean, no Alt 13 0 6 alt strict 35 first alt 36 ties 8 avg drop 0.060577099392404056
+AlterRep [0.98290584 0.63971819]
+FGSM [1. 1.]
+PGD [1. 1.]
+task gaps [0.3782345 0.3081408] p-cell 0.015625 p-model 0.125
+leave model out [np.float64(0.41182517570730226), np.float64(0.2861846293293627), np.float64(0.39741480017497555), np.float64(0.27166667744474327), np.float64(0.41182517570730226), np.float64(0.2802094201728254)]
+AlterRep pairs: higher, tied, mean upper bound 35 25 0.27287015068644327
+layer counts Counter({4: 14, 5: 14, 3: 12, 2: 9, 1: 7})
+0.6 56 Counter({'sst2': 30, 'sva': 22, 'gender': 4}) -0.04179974792595706
+0.65 47 Counter({'sst2': 29, 'sva': 16, 'gender': 2}) -0.10672545913780554
+0.7 30 Counter({'sst2': 20, 'sva': 9, 'gender': 1}) -0.14351566036959296
+0.75 18 Counter({'sst2': 10, 'sva': 8}) 0.09898989898989898
+0.8 13 Counter({'sst2': 7, 'sva': 6}) 0.1325910931174089
+linear 2880 0.7985886299710371 spread 0.2022666266225931 saturated 0
+nonlinear 540 0.7498084391284389 spread 0.9959601558846931 saturated 168
